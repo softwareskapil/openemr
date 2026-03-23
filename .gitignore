@@ -35,3 +35,4 @@ coverage/js-unit
 
 # phpstan
 tmp-phpstan/*
+.webpack-cache/
