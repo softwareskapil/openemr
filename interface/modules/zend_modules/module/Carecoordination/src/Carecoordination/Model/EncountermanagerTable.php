@@ -97,7 +97,9 @@ class EncountermanagerTable
             return count($res);
         }
 
-        $query .= " LIMIT " . (int) $data['limit_start'] . "," . (int) $data['results'];
+        $query .= " LIMIT ?, ?";
+        $query_data[] = is_numeric($data['limit_start']) ? (int) $data['limit_start'] : 0;
+        $query_data[] = is_numeric($data['results']) ? (int) $data['results'] : 0;
         return QueryUtils::fetchRecords($query, $query_data);
     }
 
@@ -331,12 +333,11 @@ class EncountermanagerTable
 
     public function getFileID($pid, $limit = 1)
     {
-        $limit = (int) $limit;
         $query = "SELECT cc.id, pd.fname, pd.lname, pd.pid FROM ccda AS cc
 		    LEFT JOIN patient_data AS pd ON pd.pid=cc.pid
 		    WHERE cc.pid = ?
-		    ORDER BY cc.id DESC LIMIT $limit";
-        return QueryUtils::fetchRecords($query, [$pid]);
+		    ORDER BY cc.id DESC LIMIT ?";
+        return QueryUtils::fetchRecords($query, [$pid, is_numeric($limit) ? (int) $limit : 1]);
     }
 
     /*
