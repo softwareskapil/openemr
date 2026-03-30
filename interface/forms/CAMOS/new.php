@@ -423,7 +423,7 @@ $query = "SELECT id, category FROM " . $tbl_camos_category . " ORDER BY category
 $statement = sqlStatement($query);
 $i = 0;
 while ($result = sqlFetchArray($statement)) {
-    echo "array1[" . attr(addslashes($i)) . "] = new Array(" . js_escape($result['category']) . ", " . js_escape($result['id']) . ", new Array());\n";
+    echo "array1[" . attr(js_escape($i)) . "] = new Array(" . js_escape($result['category']) . ", " . js_escape($result['id']) . ", new Array());\n";
     $i++;
 }
 
@@ -431,7 +431,7 @@ $i = 0;
 $query = "SELECT id, subcategory, category_id FROM " . $tbl_camos_subcategory . " ORDER BY subcategory";
 $statement = sqlStatement($query);
 while ($result = sqlFetchArray($statement)) {
-    echo "array2[" . attr(addslashes($i)) . "] = new Array(" . js_escape($result['subcategory']) . ", " . js_escape($result['category_id']) . ", " . js_escape($result['id']) . ", new Array());\n";
+    echo "array2[" . attr(js_escape($i)) . "] = new Array(" . js_escape($result['subcategory']) . ", " . js_escape($result['category_id']) . ", " . js_escape($result['id']) . ", new Array());\n";
     $i++;
 }
 
@@ -439,7 +439,7 @@ $i = 0;
 $query = "SELECT id, item, content, subcategory_id FROM " . $tbl_camos_item . " ORDER BY item";
 $statement = sqlStatement($query);
 while ($result = sqlFetchArray($statement)) {
-    echo "array3[" . attr(addslashes($i)) . "] = new Array(" . js_escape($result['item']) . ", " . js_escape_protected(strip_tags((string) $result['content'], "<b>,<i>"), '\r\n') . ", " . js_escape($result['subcategory_id']) .
+    echo "array3[" . attr(js_escape($i)) . "] = new Array(" . js_escape($result['item']) . ", " . js_escape_protected(strip_tags((string) $result['content'], "<b>,<i>"), '\r\n') . ", " . js_escape($result['subcategory_id']) .
     "," . js_escape($result['id']) . ");\n";
     $i++;
 }
