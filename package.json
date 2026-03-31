@@ -8,7 +8,7 @@
     "build": "npm run build:webpack && npm run build:sync",
     "build:webpack": "webpack --config webpack.themes.js --mode production",
     "build:sync": "node scripts/sync-css.js",
-    "dev": "npm run build:webpack -- --mode development && npm run watch",
+    "dev": "npm run build:webpack -- --mode development && npm run build:sync && npm run watch",
     "watch": "webpack --config webpack.themes.js --mode development --watch",
     "test": "echo \"Error: no test specified\" && exit 1",
     "lint:js": "eslint '**/*.js' --quiet",
@@ -40,13 +40,8 @@
     "bb >= 10"
   ],
   "devDependencies": {
-    "@babel/core": "^7.24.0",
-    "@babel/preset-env": "^7.24.0",
-    "@babel/preset-react": "^7.24.0",
-    "@babel/preset-typescript": "^7.24.0",
     "@types/jest": "29.5.14",
     "autoprefixer": "10.4.27",
-    "babel-loader": "^9.1.3",
     "css-loader": "^6.8.1",
     "eslint": "9.39.4",
     "eslint-plugin-import": "2.32.0",
