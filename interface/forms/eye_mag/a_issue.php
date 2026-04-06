@@ -656,7 +656,9 @@ foreach (explode(',', $given) as $item) {
                         $title = "Eye Medications";
                     }
 
-                    $HELLO[attr($key) ] = '<input type="radio" name="form_type" id="PMSFH_' . attr($key) . '" value="' . attr($key) . '" ' . $checked . ' onclick="top.restoreSession();newtype(\'' . attr($key) . '\');" /><span>' . '<label class="input-helper input-helper--checkbox" for="PMSFH_' . attr($key) . '" title="' . xla($title ?? '') . '" />' . xlt($key_short_title) . '</label></span>&nbsp;';
+                    $titleAttr = is_string($title ?? null) ? attr(xl_list_label($title)) : '';
+                    $shortTitleText = is_string($key_short_title) ? text(xl_list_label($key_short_title)) : '';
+                    $HELLO[attr($key) ] = '<input type="radio" name="form_type" id="PMSFH_' . attr($key) . '" value="' . attr($key) . '" ' . $checked . ' onclick="top.restoreSession();newtype(\'' . attr($key) . '\');" /><span>' . '<label class="input-helper input-helper--checkbox" for="PMSFH_' . attr($key) . '" title="' . $titleAttr . '" />' . $shortTitleText . '</label></span>&nbsp;';
                 }
 
 //put them in the desired display order

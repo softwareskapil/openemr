@@ -256,7 +256,7 @@ function display_PRIOR_section($zone, $orig_id, $id_to_show, $pid, $report = '0'
                     if ($report == '0') {
                         echo xlt('Prior Exam');
                     } else {
-                        echo xlt($zone);
+                        echo text(xl_form_title($zone));
                     } ?>: </span>
                 <br />
                 <div id="PRIORS_EXT_left_1">
@@ -2133,7 +2133,7 @@ function display_PMSFH($rows, $view = "pending", $min_height = "min-height:344px
         $header .= '    <table class="PMSFH_header">
                 <tr>
                     <td width="90%">
-                        <span class="left" style="font-weight:800;font-size:0.9em;">' . xlt($key) . '</span>
+                        <span class="left" style="font-weight:800;font-size:0.9em;">' . (is_string($key) ? text(xl_list_label($key)) : '') . '</span>
                     </td>
                     <td>
                         <span class="right btn-sm" href="#PMH_anchor" onclick="alter_issue2(\'0\',' . attr_js($key) . ',\'0\');" style="text-align:right;font-size:8px;">' . xlt("New") . '</span>
@@ -2275,7 +2275,7 @@ function display_PMSFH($rows, $view = "pending", $min_height = "min-height:344px
                 if ($item['display'] > '') {
                     $counter++;
                     echo "<span name='QP_PMH_" . attr($item['rowid'] ?? '') . "' href='#PMH_anchor' id='QP_PMH_" . attr($item['rowid'] ?? '') . "'
-                            onclick=\"alter_issue2('0','FH','');\">" . xlt($item['short_title']) . ": " . text($item['display']) . "</span><br />";
+                            onclick=\"alter_issue2('0','FH','');\">" . (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "</span><br />";
                     $mention_FH++;
                 }
             }
@@ -2317,7 +2317,7 @@ function display_PMSFH($rows, $view = "pending", $min_height = "min-height:344px
 
                     if (($item['display'] > '') && ($item['display'] != 'not_applicable')) {
                         echo "<span name='QP_PMH_" . ($item['rowid'] ?? '') . "' href='#PMH_anchor' id='QP_PMH_" . ($item['rowid'] ?? '') . "'
-                                onclick=\"alter_issue2('0','SOCH','');\">" . xlt($item['short_title']) . ": " . text($item['display']) . "</span><br />";
+                                onclick=\"alter_issue2('0','SOCH','');\">" . (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "</span><br />";
                         $counter++;
                         $mention_SOCH++;
                     }
@@ -2361,9 +2361,9 @@ function display_PMSFH($rows, $view = "pending", $min_height = "min-height:344px
                         $row_count++;
                     }
 
-                    //xlt($item['short_title']) - for a list of short_titles, see the predefined ROS categories
+                    //(is_string($item['short_title'] ?? null) ? $item['short_title'] : '') - for a list of short_titles, see the predefined ROS categories
                     echo "<span name='QP_PMH_" . attr($item['rowid'] ?? '') . "' href='#PMH_anchor' id='QP_PMH_" . attr($item['rowid'] ?? '') . "'
-                             onclick=\"alter_issue2('0','ROS','');\">" . xlt($item['short_title']) . ": " . text($item['display']) . "</span><br />";
+                             onclick=\"alter_issue2('0','ROS','');\">" . (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "</span><br />";
                     $mention++;
                     $counter++;
                 }
@@ -2556,7 +2556,7 @@ function show_PMSFH_panel($PMSFH, $columns = '1')
     foreach ($PMSFH[0]['SOCH'] as $item) {
         if (($item['display']) && ($item['display'] != 'not_applicable')) {
             echo "<span name='QP_PMH_" . attr($item['rowid'] ?? '') . "' href='#PMH_anchor' id='QP_PMH_" . attr($item['rowid'] ?? '') . "'
-        onclick=\"alter_issue2('0','SOCH','');\">" . xlt($item['short_title']) . ": " . text($item['display']) . "<br /></span>";
+        onclick=\"alter_issue2('0','SOCH','');\">" . (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "<br /></span>";
             $mention_SOCH++;
         }
     }
@@ -2579,7 +2579,7 @@ function show_PMSFH_panel($PMSFH, $columns = '1')
         foreach ($PMSFH[0]['FH'] as $item) {
             if ($item['display'] > '') {
                 echo "<span name='QP_PMH_" . attr($item['rowid'] ?? '') . "' href='#PMH_anchor' id='QP_PMH_" . attr($item['rowid'] ?? '') . "'
-                onclick=\"alter_issue2('0','FH','');\">" . xlt($item['short_title']) . ": " . text($item['display']) . "<br /></span>";
+                onclick=\"alter_issue2('0','FH','');\">" . (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "<br /></span>";
                 $mention_FH++;
             }
         }
@@ -2601,7 +2601,7 @@ function show_PMSFH_panel($PMSFH, $columns = '1')
     foreach ($PMSFH[0]['ROS'] as $item) {
         if ($item['display'] ?? '') {
             echo "<span name='QP_PMH_" . attr($item['rowid'] ?? '') . "' href='#PMH_anchor' id='QP_PMH_" . attr($item['rowid'] ?? '') . "'
-            onclick=\"alter_issue2('0','ROS','');\">" . text($item['short_title']) . ": " . text($item['display']) . "</span><br />";
+            onclick=\"alter_issue2('0','ROS','');\">" . text((is_string($item['short_title'] ?? null) ? $item['short_title'] : '')) . ": " . text($item['display']) . "</span><br />";
             $mention_ROS++;
         }
     }
@@ -2854,7 +2854,7 @@ function show_PMSFH_report($PMSFH): void
     $mention_PSOCH = 0;
     foreach ($PMSFH[0]['SOCH'] as $item) {
         if (($item['display']) && ($item['display'] != 'not_applicable')) {
-            echo xlt($item['short_title']) . ": " . text($item['display']) . "<br />";
+            echo (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "<br />";
             $mention_PSOCH++;
             $counter++;
         }
@@ -2883,7 +2883,7 @@ function show_PMSFH_report($PMSFH): void
     $mention_FH = 0;
     foreach ($PMSFH[0]['FH'] as $item) {
         if ($item['display']) {
-            echo xlt($item['short_title']) . ": " . text($item['display']) . "<br />";
+            echo (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "<br />";
             $mention_FH++;
             $counter++;
         }
@@ -2911,7 +2911,7 @@ function show_PMSFH_report($PMSFH): void
     $mention_ROS = 0;
     foreach ($PMSFH[0]['ROS'] as $item) {
         if ($item['display'] ?? '') {
-            echo xlt($item['short_title']) . ": " . $item['display'] . "<br />";
+            echo (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . $item['display'] . "<br />";
             $mention_ROS++;
             $counter++;
         }
@@ -4630,7 +4630,7 @@ function start_your_engines($FIELDS)
                             //are they within 3 months of cataract surgery on this eye?  Yag?
                             //search the same side Lens field for term IOL, ? procedure this eye in last 3 months?
                             //search surgery_issue_list or even search the billng engine
-                            $query = "select begdate as surg_date from lists where pid=? and type='surgery' and title like '%IOL%' and (title like '%" . xlt($side1) . "%')";
+                            $query = "select begdate as surg_date from lists where pid=? and type='surgery' and title like '%IOL%' and (title like '%" . add_escape_custom($side1) . "%')";
                             $surg = sqlQuery($query, [$pid]);
                             if ($surg['surg_date'] > '') {
                                 $date1 = date('Y-m-d');
