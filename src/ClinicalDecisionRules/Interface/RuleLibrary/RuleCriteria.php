@@ -83,8 +83,8 @@ abstract class RuleCriteria
             return null;
         }
 
-        return xl($this->interval) . " x " . " "
-            . xl($this->intervalType->lbl);
+        return $this->interval . " x " . " "
+            . $this->intervalType->lbl;
     }
 
     protected function getLabel($value, $list_id)

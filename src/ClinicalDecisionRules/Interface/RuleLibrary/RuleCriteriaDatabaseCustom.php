@@ -45,7 +45,7 @@ class RuleCriteriaDatabaseCustom extends RuleCriteria
 
     function getTitle()
     {
-        return xl($this->table) . "." . xl($this->column);
+        return $this->table . "." . $this->column;
     }
 
     function getView()
@@ -59,7 +59,7 @@ class RuleCriteriaDatabaseCustom extends RuleCriteria
         $stmts = sqlStatement("SHOW TABLES");
         for ($iter = 0; $row = sqlFetchArray($stmts); $iter++) {
             foreach ($row as $value) {
-                array_push($options, ["id" => $value, "label" => xl($value)]);
+                $options[] = ["id" => $value, "label" => $value];
             }
         }
 
