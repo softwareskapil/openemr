@@ -81,9 +81,9 @@ class ONoteService
     {
         $notes = [];
         if (($activity == 0) || ($activity == 1)) {
-            $note = sqlStatement("SELECT * FROM `onotes` WHERE `activity` = ? ORDER BY `date` DESC LIMIT " . escape_limit($limit) . " OFFSET " . escape_limit($offset), [$activity]);
+            $note = sqlStatement("SELECT * FROM `onotes` WHERE `activity` = ? ORDER BY `date` DESC LIMIT ? OFFSET ?", [$activity, (is_numeric($limit) ? (int) $limit : 0), (is_numeric($offset) ? (int) $offset : 0)]);
         } else {
-            $note = sqlStatement("SELECT * FROM `onotes` ORDER BY `date` DESC LIMIT " . escape_limit($limit) . " OFFSET " . escape_limit($offset));
+            $note = sqlStatement("SELECT * FROM `onotes` ORDER BY `date` DESC LIMIT ? OFFSET ?", [(is_numeric($limit) ? (int) $limit : 0), (is_numeric($offset) ? (int) $offset : 0)]);
         }
         while ($row = sqlFetchArray($note)) {
             $notes[] = $row;

@@ -25,13 +25,15 @@ require_once(OEGlobalsBag::getInstance()->get('fileroot') . '/custom/code_types.
 
 // Paging parameters.  -1 means not applicable.
 //
-$iDisplayStart  = isset($_GET['iDisplayStart' ]) ? 0 + $_GET['iDisplayStart' ] : -1;
-$iDisplayLength = isset($_GET['iDisplayLength']) ? 0 + $_GET['iDisplayLength'] : -1;
+$iDisplayStart  = filter_input(INPUT_GET, 'iDisplayStart', FILTER_VALIDATE_INT) ?: -1;
+$iDisplayLength = filter_input(INPUT_GET, 'iDisplayLength', FILTER_VALIDATE_INT) ?: -1;
 $limit = '';
+$limitBinds = [];
 if ($iDisplayStart >= 0 && $iDisplayLength >= 0) {
-    $limit = "LIMIT " . escape_limit($iDisplayStart) . ", " . escape_limit($iDisplayLength);
+    $limit = "LIMIT ? OFFSET ?";
+    $limitBinds = [$iDisplayLength, $iDisplayStart];
 }
-$searchTerm = $_GET['sSearch'] ?? '';
+$searchTerm = filter_input(INPUT_GET, 'sSearch') ?? '';
 
 // What we are picking from: codes, fields, lists or groups
 $what = $_GET['what'];
@@ -321,8 +323,8 @@ if ($what == 'fields' && $source == 'V') {
     // only go out to 500 records for performance reasons, we'll display a message if there are more
     $maxCount = 500;
     if ($iDisplayStart >= 0 && $iDisplayLength >= 0) {
-        $start  = (int) $iDisplayStart;
-        $number = (int) $iDisplayLength;
+        $start  = $iDisplayStart;
+        $number = $iDisplayLength;
     }
     $res = main_code_set_search(
         $codetype,
@@ -367,7 +369,7 @@ if ($what == 'fields' && $source == 'V') {
     $out['iTotalRecords'] = min($maxCount, $start + $count);
 } else {
     $query = "SELECT $sellist FROM $from $where1 " . ($where2 ?? '') . " $orderby $limit";
-    $res = sqlStatement($query);
+    $res = sqlStatement($query, $limitBinds);
     while ($row = sqlFetchArray($res)) {
         $arow = ['DT_RowId' => genFieldIdString($row)];
         if ($what == 'fields') {
