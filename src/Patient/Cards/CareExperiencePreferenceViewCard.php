@@ -15,6 +15,7 @@ namespace OpenEMR\Patient\Cards;
 use OpenEMR\Common\Acl\AclMain;
 use OpenEMR\Common\Csrf\CsrfUtils;
 use OpenEMR\Common\Database\QueryUtils;
+use OpenEMR\Common\Http\HttpRestRequest;
 use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Core\OEGlobalsBag;
 use OpenEMR\Events\Patient\Summary\Card\CardModel;
@@ -188,18 +189,23 @@ class CareExperiencePreferenceViewCard extends CardModel
 
     private function handlePost(): void
     {
-        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+        $request = HttpRestRequest::createFromGlobals();
+
+        if ($request->getMethod() !== 'POST') {
             return;
         }
-        if (($_POST['pref_type'] ?? '') !== 'care_experience') {
+        if ((string) $request->request->get('pref_type', '') !== 'care_experience') {
             return;
         }
         CsrfUtils::checkCsrfInput(INPUT_POST, key: 'csrf_token', dieOnFail: true);
 
-        $action = $_POST['action'] ?? '';
+        $action = (string) $request->request->get('action', '');
         if ($action === 'save') {
-            $id   = isset($_POST['id']) && $_POST['id'] !== '' ? (int)$_POST['id'] : null;
-            $data = $this->collectPost($_POST);  // note: returns patient_id
+            $idInput = $request->request->get('id');
+            $id = $idInput !== null && $idInput !== ''
+                ? filter_var($idInput, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE)
+                : null;
+            $data = $this->collectPost($request->request->all());  // note: returns patient_id
             if ($id) {
                 $this->service->update($id, $data);
                 $this->flashMessage = xl('Preference updated');
@@ -208,7 +214,7 @@ class CareExperiencePreferenceViewCard extends CardModel
                 $this->flashMessage = xl('Preference saved');
             }
         } elseif ($action === 'delete') {
-            $id = (int)($_POST['id'] ?? 0);
+            $id = filter_var($request->request->get('id'), FILTER_VALIDATE_INT) ?: 0;
             if ($id) {
                 $this->service->delete($id);     // method exists
                 $this->flashMessage = xl('Preference deleted');
