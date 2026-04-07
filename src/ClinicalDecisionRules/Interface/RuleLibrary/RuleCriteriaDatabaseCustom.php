@@ -24,8 +24,14 @@ use OpenEMR\ClinicalDecisionRules\Interface\RuleLibrary\RuleCriteria;
  */
 class RuleCriteriaDatabaseCustom extends RuleCriteria
 {
-    function __construct(public $table, public $column, public $valueComparator, public $value, public $frequencyComparator, public $frequency)
-    {
+    function __construct(
+        public string $table,
+        public string $column,
+        public string $valueComparator,
+        public string $value,
+        public string $frequencyComparator,
+        public string $frequency,
+    ) {
     }
 
     function getRequirements()
@@ -84,11 +90,17 @@ class RuleCriteriaDatabaseCustom extends RuleCriteria
     {
         parent::updateFromRequest();
 
-        $this->table = Common::post("fld_table");
-        $this->column = Common::post("fld_column");
-        $this->value = Common::post("fld_value");
-        $this->valueComparator = Common::post("fld_value_comparator");
-        $this->frequency = Common::post("fld_frequency");
-        $this->frequencyComparator = Common::post("fld_frequency_comparator");
+        $this->table = self::postString("fld_table");
+        $this->column = self::postString("fld_column");
+        $this->value = self::postString("fld_value");
+        $this->valueComparator = self::postString("fld_value_comparator");
+        $this->frequency = self::postString("fld_frequency");
+        $this->frequencyComparator = self::postString("fld_frequency_comparator");
+    }
+
+    private static function postString(string $key): string
+    {
+        $value = Common::post($key);
+        return is_string($value) ? $value : '';
     }
 }
