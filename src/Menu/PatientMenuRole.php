@@ -53,7 +53,7 @@ class PatientMenuRole extends MenuRole
         $patientMenuRole = $this->getMenuRole();
 
         // Load the selected menu
-        if (preg_match("/.json$/", $patientMenuRole)) {
+        if (preg_match("/\.json$/", $patientMenuRole)) {
             // load custom menu (includes .json in id)
             $menu_parsed = json_decode(file_get_contents(OEGlobalsBag::getInstance()->get('OE_SITE_DIR') . "/documents/custom_menus/patient_menus/" . $patientMenuRole));
         } else {
@@ -97,7 +97,7 @@ class PatientMenuRole extends MenuRole
             $dHandle = opendir($customMenuDir);
             while (false !== ($menuCustom = readdir($dHandle))) {
                 // Only process files that contain *.json
-                if (preg_match("/.json$/", $menuCustom)) {
+                if (preg_match("/\.json$/", $menuCustom)) {
                     $selectedTag = ($selected == $menuCustom) ? "selected" : "";
                     $output .= "<option value='" . attr($menuCustom) . "' " . $selectedTag . ">";
                     // Drop the .json and translate the name. Use xl() rather
@@ -170,9 +170,10 @@ class PatientMenuRole extends MenuRole
                 $subEntry->requirement = 0;
                 $subEntry->target = 'main';
                 $subEntry->menu_id = $hookrow['mod_id'];
-                // Module menu names are dynamic, not form titles — translate unconditionally via xl().
-                // @phpstan-ignore argument.type (module menu names are dynamic content)
-                $subEntry->label = xl($mod_nick_name);
+                // Assign the raw module menu name; MenuRole::menuUpdateEntries()
+                // will translate and HTML-escape it via xlt() during the
+                // recursive pass over children.
+                $subEntry->label = $mod_nick_name;
                 $subEntry->url = $relative_link;
                 $subEntry->on_click = 'top.restoreSession()';
                 $subEntry->pid = 'false';

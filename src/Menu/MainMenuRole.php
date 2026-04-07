@@ -49,7 +49,7 @@ class MainMenuRole extends MenuRole
         $mainMenuRole = $this->getMenuRole();
 
         // Load the selected menu
-        if (preg_match("/.json$/", $mainMenuRole)) {
+        if (preg_match("/\.json$/", $mainMenuRole)) {
             // load custom menu (includes .json in id)
             $menu_parsed = json_decode(file_get_contents(OEGlobalsBag::getInstance()->get('OE_SITE_DIR') . "/documents/custom_menus/" . $mainMenuRole));
         } else {
@@ -90,7 +90,7 @@ class MainMenuRole extends MenuRole
             $dHandle = opendir($customMenuDir);
             while (false !== ($menuCustom = readdir($dHandle))) {
                 // Only process files that contain *.json
-                if (preg_match("/.json$/", $menuCustom)) {
+                if (preg_match("/\.json$/", $menuCustom)) {
                     $selectedTag = ($selected == $menuCustom) ? "selected" : "";
                     $output .= "<option value='" . attr($menuCustom) . "' " . $selectedTag . ">";
                     // Drop the .json and translate the name. Use xl() rather
