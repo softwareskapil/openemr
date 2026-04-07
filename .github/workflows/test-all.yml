@@ -37,6 +37,102 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  yolo:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        db:
+          # - 'mariadb:10.6'
+          # - 'mariadb:10.11'
+          # - 'mariadb:11.8'
+          # - 'mariadb:12.0'
+          # - 'mysql:5.7'
+          # - 'mysql:8.0'
+          # - 'mysql:8.4'
+          - 'mysql:9.3'
+        php:
+          - '8.2'
+          # - '8.3'
+          # - '8.4'
+          # - '8.5'
+          # - '8.6-dev'
+        suite:
+          # - ECQM
+          - unit
+          # - e2e
+          # - api
+          # - fixtures
+          # - services
+          # - validators
+          # - controllers
+          - common
+          # - certification
+          # - email
+
+    services:
+      db:
+        image: ${{ matrix.db }}
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_USER: ci
+          MYSQL_PASSWORD: topsecret
+          MYSQL_DATABASE: openemr_test
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=2s
+          --health-timeout=2s
+          --health-retries=10
+        ports:
+          - 3307:3306
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          coverage: pcov
+          php-version: ${{ matrix.php }}
+      - id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+      - uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ matrix.php }}-${{ hashfiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-${{ matrix.php }}-
+            ${{ runner.os }}-composer-
+
+      - run: composer update
+          --no-ansi
+          --no-interaction
+          --no-progress
+          --no-suggest
+          --prefer-dist
+
+      - name: Create sqlconf.php
+        run: |
+          cat > sites/default/sqlconf.php << 'EOF'
+          <?php
+          $sqlconf = [
+              'host' => '127.0.0.1',
+              'port' => 3307,
+              'login' => 'ci',
+              'pass' => 'topsecret',
+              'dbase' => 'openemr_test',
+              'db_encoding' => 'utf8mb4',
+          ];
+          EOF
+
+      - name: seed db
+        # Workaround: https://github.com/openemr/openemr/issues/11179
+        # run: mysql -h 127.0.0.1 -P 3307 -u ci -ptopsecret --init-command="SET sql_mode='NO_ENGINE_SUBSTITUTION'" openemr_test < sql/database.sql
+        run: mysql -h 127.0.0.1 -P 3307 -u ci -ptopsecret openemr_test < sql/database.sql
+      - run: vendor/bin/phpunit
+          --testsuite ${{ matrix.suite }}
+      # codecov
+
+
+
   collect:
     runs-on: ubuntu-24.04
     steps:
