@@ -93,8 +93,8 @@ class MainMenuRole extends MenuRole
                 if (preg_match("/.json$/", $menuCustom)) {
                     $selectedTag = ($selected == $menuCustom) ? "selected" : "";
                     $output .= "<option value='" . attr($menuCustom) . "' " . $selectedTag . ">";
-                    // Drop the .json and translate the name
-                    $output .= xlt(substr($menuCustom, 0, -5));
+                    // Drop the .json and translate the name (custom menu names are dynamic).
+                    $output .= text(xl_list_label(substr($menuCustom, 0, -5)));
                     $output .= "</option>";
                 }
             }
@@ -132,17 +132,16 @@ class MainMenuRole extends MenuRole
         $regrows = getFormsByCategory('1', false);
         foreach ($regrows as $entry) {
             $option_id = $entry['directory'];
-            $title = trim($entry['nickname'] ?? '');
-            if (empty($title)) {
-                $title = $entry['name'];
-            }
-            if ($entry['category'] != $reglastcat) {
+            $nickname = is_string($entry['nickname'] ?? null) ? trim($entry['nickname']) : '';
+            $title = $nickname !== '' ? $nickname : (is_string($entry['name'] ?? null) ? $entry['name'] : '');
+            $category = is_string($entry['category'] ?? null) ? $entry['category'] : '';
+            if ($category != $reglastcat) {
                 // New category. Close out the previous one if it exists.
                 if ($reglastcat) {
                     array_push($menu_list->children, $catEntry);
                 }
                 // Create the new category's object.
-                $reglastcat = $entry['category'];
+                $reglastcat = $category;
                 $catEntry = new \stdClass();
                 $catEntry->label = xl_form_title($reglastcat);
                 $catEntry->icon = 'fa-caret-right';
@@ -183,17 +182,16 @@ class MainMenuRole extends MenuRole
         $regrows = getFormsByCategory('1', true);
         foreach ($regrows as $entry) {
             $option_id = $entry['directory'];
-            $title = trim($entry['nickname'] ?? '');
-            if (empty($title)) {
-                $title = $entry['name'];
-            }
-            if ($entry['category'] != $reglastcat) {
+            $nickname = is_string($entry['nickname'] ?? null) ? trim($entry['nickname']) : '';
+            $title = $nickname !== '' ? $nickname : (is_string($entry['name'] ?? null) ? $entry['name'] : '');
+            $category = is_string($entry['category'] ?? null) ? $entry['category'] : '';
+            if ($category != $reglastcat) {
                 // New category. Close out the previous one if it exists.
                 if ($reglastcat) {
                     array_push($menu_list->children, $catEntry);
                 }
                 // Create the new category's object.
-                $reglastcat = $entry['category'];
+                $reglastcat = $category;
                 $catEntry = new \stdClass();
                 $catEntry->label = xl_form_title($reglastcat);
                 $catEntry->icon = 'fa-caret-right';

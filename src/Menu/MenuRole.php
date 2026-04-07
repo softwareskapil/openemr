@@ -52,8 +52,9 @@ abstract class MenuRole implements MenuRoleInterface
                 }
             }
 
-            // Translate the labels
-            $entry->label = xlt($entry->label);
+            // Translate the labels (stored as plain strings; render sites escape).
+            $rawLabel = $entry->label ?? null;
+            $entry->label = xl_form_title(is_string($rawLabel) ? $rawLabel : '');
             // Recursive update of children
             if (isset($entry->children)) {
                 $this->menuUpdateEntries($entry->children);

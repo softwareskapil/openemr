@@ -100,8 +100,8 @@ class PatientMenuRole extends MenuRole
                 if (preg_match("/.json$/", $menuCustom)) {
                     $selectedTag = ($selected == $menuCustom) ? "selected" : "";
                     $output .= "<option value='" . attr($menuCustom) . "' " . $selectedTag . ">";
-                    // Drop the .json and translate the name
-                    $output .= xlt(substr($menuCustom, 0, -5));
+                    // Drop the .json and translate the name (custom menu names are dynamic).
+                    $output .= text(xl_list_label(substr($menuCustom, 0, -5)));
                     $output .= "</option>";
                 }
             }
@@ -159,13 +159,15 @@ class PatientMenuRole extends MenuRole
                 }
 
                 $relative_link = "../../modules/" . $modulePath . "/public/" . $hookrow['path'];
-                $mod_nick_name = $hookrow['menu_name'] ?: 'NoName';
+                $mod_nick_name = is_string($hookrow['menu_name'] ?? null) && $hookrow['menu_name'] !== ''
+                    ? $hookrow['menu_name']
+                    : 'NoName';
 
                 $subEntry = new \stdClass();
                 $subEntry->requirement = 0;
                 $subEntry->target = 'main';
                 $subEntry->menu_id = $hookrow['mod_id'];
-                $subEntry->label = xlt($mod_nick_name);
+                $subEntry->label = xl_form_title($mod_nick_name);
                 $subEntry->url = $relative_link;
                 $subEntry->on_click = 'top.restoreSession()';
                 $subEntry->pid = 'false';
