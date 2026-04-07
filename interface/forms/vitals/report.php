@@ -70,7 +70,8 @@ function vitals_report($pid, $encounter, $cols, $id, $print = true)
                     }
                 }
 
-                $vitals .= '<td><div class="bold" style="display:inline-block">' . xlt($key) . ': </div></td><td><div class="text" style="display:inline-block">' . xlt($value) . "</div></td>";
+                $valueStr = is_string($value) ? $value : '';
+                $vitals .= '<td><div class="bold" style="display:inline-block">' . text(xl_list_label($key)) . ': </div></td><td><div class="text" style="display:inline-block">' . text(xl_list_label($valueStr)) . "</div></td>";
             } elseif ($key == "Bps") {
                 $bps = $value;
                 if (!empty($bpd)) {
@@ -154,7 +155,7 @@ function vitals_report($pid, $encounter, $cols, $id, $print = true)
                     }
                 }
             } else {
-                $vitals .= "<td><div class='font-weight-bold d-inline-block'>" . xlt($key) . ": </div></td><td><div class='text' style='display:inline-block'>" . text($value) . "</div></td>";
+                $vitals .= "<td><div class='font-weight-bold d-inline-block'>" . text(xl_list_label($key)) . ": </div></td><td><div class='text' style='display:inline-block'>" . text($value) . "</div></td>";
             }
 
             $count++;

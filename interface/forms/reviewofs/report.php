@@ -34,10 +34,11 @@ function reviewofs_report($pid, $encounter, $cols, $id): void
             $key = ucwords(str_replace("_", " ", $key));
 
             //modified by BM 07-2009 for internationalization
+            $valueText = is_string($value) ? $value : '';
             if ($key == "Additional Notes") {
-                    print "<td><span class=bold>" . xlt($key) . ": </span><span class=text>" . text($value) . "</span></td>";
+                    print "<td><span class=bold>" . text(xl_list_label($key)) . ": </span><span class=text>" . text($value) . "</span></td>";
             } else {
-                    print "<td><span class=bold>" . xlt($key) . ": </span><span class=text>" . xlt($value) . "</span></td>";
+                    print "<td><span class=bold>" . text(xl_list_label($key)) . ": </span><span class=text>" . text(xl_list_label($valueText)) . "</span></td>";
             }
 
             $count++;

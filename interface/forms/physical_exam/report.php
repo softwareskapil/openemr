@@ -31,7 +31,8 @@ function physical_exam_report($pid, $encounter, $cols, $id): void
     echo "<table cellpadding='0' cellspacing='0'>\n";
 
     foreach ($pelines as $sysname => $sysarray) {
-        $sysnamedisp = xl($sysname);
+        $sysnameStr = is_string($sysname) ? $sysname : '';
+        $sysnamedisp = xl_list_label($sysnameStr);
         foreach ($sysarray as $line_id => $description) {
             $linedbrow = $rows[$line_id];
             if (

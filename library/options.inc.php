@@ -140,7 +140,7 @@ function generate_select_list(
     $list_id,
     $currvalue,
     $title,
-    $empty_name = ' ',
+    string $empty_name = ' ',
     $class = '',
     $onchange = '',
     $tag_id = '',
@@ -185,7 +185,7 @@ function generate_select_list(
 
     $attributes['title'] = attr($title);
 
-    $selectEmptyName = xlt($empty_name);
+    $selectEmptyName = text(xl_list_label($empty_name));
     if ($empty_name) {
         preg_match_all('/select2/m', ($class ?? ''), $matches, PREG_SET_ORDER, 0);
         if (array_key_exists('placeholder', $attributes) && count($matches) > 0) {
@@ -644,7 +644,7 @@ function generate_form_field($frow, $currvalue): void
             $showEmpty = false;
             $empty_title = "Unassigned";
         } else {
-            $empty_title = $frow['empty_title'];
+            $empty_title = is_string($frow['empty_title']) ? $frow['empty_title'] : '';
         }
     } else {
         $empty_title = "Unassigned";
@@ -810,7 +810,7 @@ function generate_form_field($frow, $currvalue): void
         "AND authorized = 1 " .
         "ORDER BY lname, fname");
         echo "<select name='form_$field_id_esc' id='form_$field_id_esc' title='$description' $lbfonchange $disabled class='form-control$smallform'>";
-        echo "<option value=''>" . xlt($empty_title) . "</option>";
+        echo "<option value=''>" . text(xl_list_label($empty_title)) . "</option>";
         $got_selected = false;
         while ($urow = sqlFetchArray($ures)) {
             $uname = text($urow['fname'] . ' ' . $urow['lname']);
@@ -1011,7 +1011,7 @@ function generate_form_field($frow, $currvalue): void
         $cres = sqlStatement("SELECT pc_catid, pc_catname " .
         "FROM openemr_postcalendar_categories ORDER BY pc_catname");
         echo "<select name='form_$field_id_esc' id='form_$field_id_esc' class='form-control$smallform' title='$description'" . " $lbfonchange $disabled>";
-        echo "<option value=''>" . xlt($empty_title) . "</option>";
+        echo "<option value=''>" . text(xl_list_label($empty_title)) . "</option>";
         $got_selected = false;
         while ($crow = sqlFetchArray($cres)) {
             $catid = $crow['pc_catid'];
@@ -1709,7 +1709,7 @@ function generate_print_field($frow, $currvalue, $value_allowed = true): void
             $showEmpty = false;
             $empty_title = "Unassigned";
         } else {
-            $empty_title = $frow['empty_title'];
+            $empty_title = is_string($frow['empty_title']) ? $frow['empty_title'] : '';
         }
     } else {
         $empty_title = "Unassigned";

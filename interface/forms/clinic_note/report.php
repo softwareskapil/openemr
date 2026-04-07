@@ -46,7 +46,7 @@ function clinic_note_report($pid, $encounter, $cols, $id): void
             }
 
             $key = ucwords(str_replace("_", " ", $key));
-            print "<td valign='top'><span class='bold'>" . xlt($key) . ": </span><span class='text'>" . text($value) . "&nbsp;</span></td>\n";
+            print "<td valign='top'><span class='bold'>" . text(xl_list_label($key)) . ": </span><span class='text'>" . text($value) . "&nbsp;</span></td>\n";
             $count++;
             if ($count == $cols) {
                 $count = 0;

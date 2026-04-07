@@ -39,7 +39,7 @@ function ankleinjury_report($pid, $encounter, $cols, $id): void
             $key = ucwords(str_replace("_", " ", $key));
             $key = str_replace("Ankle ", "", $key);
             $key = str_replace("Injuary", "Injury", $key);
-            print "<td valign='top'><span class='bold'>" . xlt($key) . ": </span><span class='text'>" . text($value) . "</span></td>\n";
+            print "<td valign='top'><span class='bold'>" . text(xl_list_label($key)) . ": </span><span class='text'>" . text($value) . "</span></td>\n";
             $count++;
             if ($count == $cols) {
                 $count = 0;

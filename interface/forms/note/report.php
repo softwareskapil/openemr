@@ -39,14 +39,15 @@ function note_report($pid, $encounter, $cols, $id): void
             }
 
             $key = ucwords(str_replace("_", " ", $key));
+            $valueText = is_string($value) ? $value : '';
             print("<tr>\n");
             print("<tr>\n");
             if ($key == "Note Type") {
-                print "<td><span class=bold>" . xlt($key) . ": </span><span class=text>" . xlt($value) . "</span></td>";
+                print "<td><span class=bold>" . text(xl_list_label($key)) . ": </span><span class=text>" . text(xl_list_label($valueText)) . "</span></td>";
             } elseif ($key == "Date Of Signature") {
-                print "<td><span class=bold>" . xlt($key) . ": </span><span class=text>" . oeFormatShortDate($value) . "</span></td>";
+                print "<td><span class=bold>" . text(xl_list_label($key)) . ": </span><span class=text>" . oeFormatShortDate($value) . "</span></td>";
             } else {
-                print "<td><span class=bold>" . xlt($key) . ": </span><span class=text>" . text($value) . "</span></td>";
+                print "<td><span class=bold>" . text(xl_list_label($key)) . ": </span><span class=text>" . text($value) . "</span></td>";
             }
 
             $count++;
