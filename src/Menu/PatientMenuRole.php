@@ -100,8 +100,11 @@ class PatientMenuRole extends MenuRole
                 if (preg_match("/.json$/", $menuCustom)) {
                     $selectedTag = ($selected == $menuCustom) ? "selected" : "";
                     $output .= "<option value='" . attr($menuCustom) . "' " . $selectedTag . ">";
-                    // Drop the .json and translate the name (custom menu names are dynamic).
-                    $output .= text(xl_list_label(substr($menuCustom, 0, -5)));
+                    // Drop the .json and translate the name. Use xl() rather
+                    // than xl_list_label() so custom menu filenames are
+                    // translated unconditionally, matching the pre-PR xlt().
+                    // @phpstan-ignore argument.type (custom menu filenames are dynamic)
+                    $output .= text(xl(substr($menuCustom, 0, -5)));
                     $output .= "</option>";
                 }
             }
