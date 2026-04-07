@@ -53,8 +53,10 @@ abstract class MenuRole implements MenuRoleInterface
             }
 
             // Translate the labels (stored as plain strings; render sites escape).
+            // Menu labels are not form titles, so translate unconditionally via xl().
             $rawLabel = $entry->label ?? null;
-            $entry->label = xl_form_title(is_string($rawLabel) ? $rawLabel : '');
+            // @phpstan-ignore argument.type (menu labels are dynamic content)
+            $entry->label = xl(is_string($rawLabel) ? $rawLabel : '');
             // Recursive update of children
             if (isset($entry->children)) {
                 $this->menuUpdateEntries($entry->children);

@@ -167,7 +167,9 @@ class PatientMenuRole extends MenuRole
                 $subEntry->requirement = 0;
                 $subEntry->target = 'main';
                 $subEntry->menu_id = $hookrow['mod_id'];
-                $subEntry->label = xl_form_title($mod_nick_name);
+                // Module menu names are dynamic, not form titles — translate unconditionally via xl().
+                // @phpstan-ignore argument.type (module menu names are dynamic content)
+                $subEntry->label = xl($mod_nick_name);
                 $subEntry->url = $relative_link;
                 $subEntry->on_click = 'top.restoreSession()';
                 $subEntry->pid = 'false';
