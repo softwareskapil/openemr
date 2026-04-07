@@ -667,7 +667,10 @@ if (!empty($_POST['form_refresh'])) {
                         $rowmethod = xl('Unnamed insurance company');
                     }
                     if (!empty($insurance_id['provider'])) {
-                        $insurance_company = (new InsuranceCompanyService())->getOneById($insurance_id['provider']) ?? '';
+                        // getOneById delegates to sqlQuery which can return
+                        // array|false|null. Normalize to [] so the ['name']
+                        // lookup below can't trip on a non-array value.
+                        $insurance_company = (new InsuranceCompanyService())->getOneById($insurance_id['provider']) ?: [];
                         $rowmethod = is_string($insurance_company['name'] ?? null) ? $insurance_company['name'] : '';
                     } elseif (!($row['payer_type'] == '0')) {
                         $rowmethod = xl('Unnamed insurance company');
