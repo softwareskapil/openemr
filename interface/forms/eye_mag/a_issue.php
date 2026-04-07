@@ -631,14 +631,13 @@ foreach (explode(',', $given) as $item) {
                     // translation does not depend on the translate_lists global.
                     [$titleAttr, $shortTitleText] = match ($key) {
                         "Medication" => [xla("Medications"), xlt("Meds")],
-                        "Problem"    => [xla("Past Medical History"), xlt("PMH")],
                         "Surgery"    => [xla("Past Surgical History"), xlt("Surg")],
                         "SOCH"       => [xla("Social History"), xlt("Soc")],
                         "Allergy"    => [xla("Allergies"), xlt("All")],
                         "Eye Meds"   => [xla("Eye Medications"), xlt("EyeM")],
+                        "PMH"        => [xla("Past Medical History"), xlt("PMH")],
                         "POH"        => ['', xlt("POH")],
                         "POS"        => ['', xlt("POS")],
-                        "PMH"        => ['', xlt("PMH")],
                         "FH"         => ['', xlt("FH")],
                         "ROS"        => ['', xlt("ROS")],
                         default      => ['', is_string($key) ? text($key) : ''],

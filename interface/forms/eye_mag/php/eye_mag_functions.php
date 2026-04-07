@@ -2136,12 +2136,11 @@ function display_PMSFH($rows, $view = "pending", $min_height = "min-height:344px
                         <span class="left" style="font-weight:800;font-size:0.9em;">' . match ($key) {
             "Medication" => xlt("Medications"),
             "Eye Meds"   => xlt("Eye Medications"),
-            "Problem"    => xlt("Past Medical History"),
             "Surgery"    => xlt("Past Surgical History"),
             "Allergy"    => xlt("Allergies"),
             "POH"        => xlt("POH"),
             "POS"        => xlt("POS"),
-            "PMH"        => xlt("PMH"),
+            "PMH"        => xlt("Past Medical History"),
             default      => is_string($key) ? text($key) : '',
         } . '</span>
                     </td>
