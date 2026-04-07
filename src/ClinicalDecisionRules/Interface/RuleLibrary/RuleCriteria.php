@@ -125,8 +125,8 @@ abstract class RuleCriteria
 
     function updateFromRequest()
     {
-        $inclusion = "yes" == Common::post("fld_inclusion");
-        $optional = "yes" == Common::post("fld_optional");
+        $inclusion = "yes" == Common::postString("fld_inclusion");
+        $optional = "yes" == Common::postString("fld_optional");
         $groupId = Common::postString("group_id");
         $interval = Common::postString("fld_target_interval");
         $intervalType = TimeUnit::from(Common::postString("fld_target_interval_type"));
