@@ -647,7 +647,7 @@ foreach (explode(',', $given) as $item) {
                     $HELLO[$keyAttr] = <<<HTML
                         <input type="radio" name="form_type" id="{$inputId}" value="{$keyAttr}" {$checked} onclick="top.restoreSession();newtype('{$keyAttr}');" />
                         <span>
-                            <label class="input-helper input-helper--checkbox" for="{$inputId}" title="{$titleAttr}" />{$shortTitleText}</label>
+                            <label class="input-helper input-helper--checkbox" for="{$inputId}" title="{$titleAttr}">{$shortTitleText}</label>
                         </span>&nbsp;
                         HTML;
                 }
