@@ -1454,7 +1454,7 @@ function writeITLine($it_array): void
                     while ($row = sqlFetchArray($res)) {
                         writeOptionLine(
                             $row['option_id'],
-                            $row['title'],
+                            is_string($row['title'] ?? null) ? $row['title'] : '',
                             $row['seq'],
                             $row['is_default'],
                             $row['option_value'],
