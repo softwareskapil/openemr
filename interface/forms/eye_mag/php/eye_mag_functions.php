@@ -253,12 +253,9 @@ function display_PRIOR_section($zone, $orig_id, $id_to_show, $pid, $report = '0'
             </div>
                 <span style="font-weight:bold;">
                     <?php
-                    if ($report == '0') {
-                        echo xlt('Prior Exam');
-                    } else {
-                        // Reachable only inside the elseif ($zone == "EXT") branch above.
-                        echo xlt('EXT');
-                    } ?>: </span>
+                    // Reachable only inside the elseif ($zone == "EXT") branch above.
+                    echo ($report == '0' ? xlt('Prior Exam') : xlt('EXT'));
+                    ?>: </span>
                 <br />
                 <div id="PRIORS_EXT_left_1">
                     <table>
@@ -2284,8 +2281,12 @@ function display_PMSFH($rows, $view = "pending", $min_height = "min-height:344px
 
                 if ($item['display'] > '') {
                     $counter++;
-                    echo "<span name='QP_PMH_" . attr($item['rowid'] ?? '') . "' href='#PMH_anchor' id='QP_PMH_" . attr($item['rowid'] ?? '') . "'
-                            onclick=\"alter_issue2('0','FH','');\">" . (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "</span><br />";
+                    $rowId = attr($item['rowid'] ?? '');
+                    $shortTitle = is_string($item['short_title'] ?? null) ? $item['short_title'] : '';
+                    $displayHtml = text($item['display']);
+                    echo <<<HTML
+                        <span name="QP_PMH_{$rowId}" href="#PMH_anchor" id="QP_PMH_{$rowId}" onclick="alter_issue2('0','FH','');">{$shortTitle}: {$displayHtml}</span><br />
+                        HTML;
                     $mention_FH++;
                 }
             }
@@ -2326,8 +2327,12 @@ function display_PMSFH($rows, $view = "pending", $min_height = "min-height:344px
                     }
 
                     if (($item['display'] > '') && ($item['display'] != 'not_applicable')) {
-                        echo "<span name='QP_PMH_" . ($item['rowid'] ?? '') . "' href='#PMH_anchor' id='QP_PMH_" . ($item['rowid'] ?? '') . "'
-                                onclick=\"alter_issue2('0','SOCH','');\">" . (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "</span><br />";
+                        $rowId = attr($item['rowid'] ?? '');
+                        $shortTitle = is_string($item['short_title'] ?? null) ? $item['short_title'] : '';
+                        $displayHtml = text($item['display']);
+                        echo <<<HTML
+                            <span name="QP_PMH_{$rowId}" href="#PMH_anchor" id="QP_PMH_{$rowId}" onclick="alter_issue2('0','SOCH','');">{$shortTitle}: {$displayHtml}</span><br />
+                            HTML;
                         $counter++;
                         $mention_SOCH++;
                     }
@@ -2371,9 +2376,13 @@ function display_PMSFH($rows, $view = "pending", $min_height = "min-height:344px
                         $row_count++;
                     }
 
-                    //(is_string($item['short_title'] ?? null) ? $item['short_title'] : '') - for a list of short_titles, see the predefined ROS categories
-                    echo "<span name='QP_PMH_" . attr($item['rowid'] ?? '') . "' href='#PMH_anchor' id='QP_PMH_" . attr($item['rowid'] ?? '') . "'
-                             onclick=\"alter_issue2('0','ROS','');\">" . (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "</span><br />";
+                    // For the list of ROS short_titles, see the predefined ROS categories.
+                    $rowId = attr($item['rowid'] ?? '');
+                    $shortTitle = is_string($item['short_title'] ?? null) ? $item['short_title'] : '';
+                    $displayHtml = text($item['display']);
+                    echo <<<HTML
+                        <span name="QP_PMH_{$rowId}" href="#PMH_anchor" id="QP_PMH_{$rowId}" onclick="alter_issue2('0','ROS','');">{$shortTitle}: {$displayHtml}</span><br />
+                        HTML;
                     $mention++;
                     $counter++;
                 }
@@ -2565,8 +2574,12 @@ function show_PMSFH_panel($PMSFH, $columns = '1')
     $mention_SOCH = 0;
     foreach ($PMSFH[0]['SOCH'] as $item) {
         if (($item['display']) && ($item['display'] != 'not_applicable')) {
-            echo "<span name='QP_PMH_" . attr($item['rowid'] ?? '') . "' href='#PMH_anchor' id='QP_PMH_" . attr($item['rowid'] ?? '') . "'
-        onclick=\"alter_issue2('0','SOCH','');\">" . (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "<br /></span>";
+            $rowId = attr($item['rowid'] ?? '');
+            $shortTitle = is_string($item['short_title'] ?? null) ? $item['short_title'] : '';
+            $displayHtml = text($item['display']);
+            echo <<<HTML
+                <span name="QP_PMH_{$rowId}" href="#PMH_anchor" id="QP_PMH_{$rowId}" onclick="alter_issue2('0','SOCH','');">{$shortTitle}: {$displayHtml}<br /></span>
+                HTML;
             $mention_SOCH++;
         }
     }
@@ -2588,8 +2601,12 @@ function show_PMSFH_panel($PMSFH, $columns = '1')
     if (count($PMSFH[0]['FH']) > 0) {
         foreach ($PMSFH[0]['FH'] as $item) {
             if ($item['display'] > '') {
-                echo "<span name='QP_PMH_" . attr($item['rowid'] ?? '') . "' href='#PMH_anchor' id='QP_PMH_" . attr($item['rowid'] ?? '') . "'
-                onclick=\"alter_issue2('0','FH','');\">" . (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "<br /></span>";
+                $rowId = attr($item['rowid'] ?? '');
+                $shortTitle = is_string($item['short_title'] ?? null) ? $item['short_title'] : '';
+                $displayHtml = text($item['display']);
+                echo <<<HTML
+                    <span name="QP_PMH_{$rowId}" href="#PMH_anchor" id="QP_PMH_{$rowId}" onclick="alter_issue2('0','FH','');">{$shortTitle}: {$displayHtml}<br /></span>
+                    HTML;
                 $mention_FH++;
             }
         }
@@ -2610,8 +2627,12 @@ function show_PMSFH_panel($PMSFH, $columns = '1')
     $mention_ROS = 0;
     foreach ($PMSFH[0]['ROS'] as $item) {
         if ($item['display'] ?? '') {
-            echo "<span name='QP_PMH_" . attr($item['rowid'] ?? '') . "' href='#PMH_anchor' id='QP_PMH_" . attr($item['rowid'] ?? '') . "'
-            onclick=\"alter_issue2('0','ROS','');\">" . (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "</span><br />";
+            $rowId = attr($item['rowid'] ?? '');
+            $shortTitle = is_string($item['short_title'] ?? null) ? $item['short_title'] : '';
+            $displayHtml = text($item['display']);
+            echo <<<HTML
+                <span name="QP_PMH_{$rowId}" href="#PMH_anchor" id="QP_PMH_{$rowId}" onclick="alter_issue2('0','ROS','');">{$shortTitle}: {$displayHtml}</span><br />
+                HTML;
             $mention_ROS++;
         }
     }
@@ -2864,7 +2885,8 @@ function show_PMSFH_report($PMSFH): void
     $mention_PSOCH = 0;
     foreach ($PMSFH[0]['SOCH'] as $item) {
         if (($item['display']) && ($item['display'] != 'not_applicable')) {
-            echo (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "<br />";
+            $shortTitle = is_string($item['short_title'] ?? null) ? $item['short_title'] : '';
+            echo $shortTitle . ": " . text($item['display']) . "<br />";
             $mention_PSOCH++;
             $counter++;
         }
@@ -2893,7 +2915,8 @@ function show_PMSFH_report($PMSFH): void
     $mention_FH = 0;
     foreach ($PMSFH[0]['FH'] as $item) {
         if ($item['display']) {
-            echo (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "<br />";
+            $shortTitle = is_string($item['short_title'] ?? null) ? $item['short_title'] : '';
+            echo $shortTitle . ": " . text($item['display']) . "<br />";
             $mention_FH++;
             $counter++;
         }
@@ -2921,7 +2944,8 @@ function show_PMSFH_report($PMSFH): void
     $mention_ROS = 0;
     foreach ($PMSFH[0]['ROS'] as $item) {
         if ($item['display'] ?? '') {
-            echo (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "<br />";
+            $shortTitle = is_string($item['short_title'] ?? null) ? $item['short_title'] : '';
+            echo $shortTitle . ": " . text($item['display']) . "<br />";
             $mention_ROS++;
             $counter++;
         }
