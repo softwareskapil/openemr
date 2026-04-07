@@ -78,7 +78,7 @@ function misc_billing_options_report($pid, $encounter, $cols, $id): void
 
 
             $key = ucwords(str_replace("_", " ", $key));
-            print "<td><span class=bold>" . xlt($key) . ": </span><span class=text>" . text($value) . "</span></td>";
+            print "<td><span class=bold>" . text(xl_list_label($key)) . ": </span><span class=text>" . text($value) . "</span></td>";
             $count++;
 
             if ($count == $cols) {

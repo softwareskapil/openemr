@@ -39,14 +39,20 @@ function note_report($pid, $encounter, $cols, $id): void
             }
 
             $key = ucwords(str_replace("_", " ", $key));
+            $valueText = is_string($value) ? $value : '';
             print("<tr>\n");
             print("<tr>\n");
+            // Note labels are dynamic; translate unconditionally via xl().
+            // @phpstan-ignore argument.type (note labels are dynamic content)
+            $keyLabel = xl($key);
             if ($key == "Note Type") {
-                print "<td><span class=bold>" . xlt($key) . ": </span><span class=text>" . xlt($value) . "</span></td>";
+                // @phpstan-ignore argument.type (note values are dynamic content)
+                $valueLabel = xl($valueText);
+                print "<td><span class=bold>" . text($keyLabel) . ": </span><span class=text>" . text($valueLabel) . "</span></td>";
             } elseif ($key == "Date Of Signature") {
-                print "<td><span class=bold>" . xlt($key) . ": </span><span class=text>" . oeFormatShortDate($value) . "</span></td>";
+                print "<td><span class=bold>" . text($keyLabel) . ": </span><span class=text>" . oeFormatShortDate($value) . "</span></td>";
             } else {
-                print "<td><span class=bold>" . xlt($key) . ": </span><span class=text>" . text($value) . "</span></td>";
+                print "<td><span class=bold>" . text($keyLabel) . ": </span><span class=text>" . text($value) . "</span></td>";
             }
 
             $count++;

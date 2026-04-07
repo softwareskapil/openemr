@@ -34,7 +34,7 @@ function dictation_report($pid, $encounter, $cols, $id): void
             }
 
             $key = ucwords(str_replace("_", " ", $key));
-            print "<h3>" . xlt($key) . ": </h3>" .
+            print "<h3>" . text(xl_list_label($key)) . ": </h3>" .
                 "<p>" . nl2br(text($value)) . "</p>";
             $count++;
         }

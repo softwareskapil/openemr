@@ -112,7 +112,8 @@ function ros_report($pid, $encounter, $cols, $id): void
                 $value = "yes";
             }
 
-            printf("<td><span class=bold>%s: </span><span class=text>%s</span></td>", xlt($key), xlt($value));
+            $valueStr = is_string($value) ? $value : '';
+            printf("<td><span class=bold>%s: </span><span class=text>%s</span></td>", text(xl_list_label($key)), text(xl_list_label($valueStr)));
             $count++;
 
             if ($count == $cols) {
