@@ -127,9 +127,9 @@ abstract class RuleCriteria
     {
         $inclusion = "yes" == Common::post("fld_inclusion");
         $optional = "yes" == Common::post("fld_optional");
-        $groupId = Common::post("group_id");
-        $interval = Common::post("fld_target_interval");
-        $intervalType = TimeUnit::from(Common::post("fld_target_interval_type"));
+        $groupId = Common::postString("group_id");
+        $interval = Common::postString("fld_target_interval");
+        $intervalType = TimeUnit::from(Common::postString("fld_target_interval_type"));
 
         $this->groupId = $groupId;
         $this->optional = $optional;

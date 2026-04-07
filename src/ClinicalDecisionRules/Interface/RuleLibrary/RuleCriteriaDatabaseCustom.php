@@ -90,17 +90,22 @@ class RuleCriteriaDatabaseCustom extends RuleCriteria
     {
         parent::updateFromRequest();
 
-        $this->table = self::postString("fld_table");
-        $this->column = self::postString("fld_column");
-        $this->value = self::postString("fld_value");
-        $this->valueComparator = self::postString("fld_value_comparator");
-        $this->frequency = self::postString("fld_frequency");
-        $this->frequencyComparator = self::postString("fld_frequency_comparator");
+        $this->table = self::postField("fld_table");
+        $this->column = self::postField("fld_column");
+        $this->value = self::postField("fld_value");
+        $this->valueComparator = self::postField("fld_value_comparator");
+        $this->frequency = self::postField("fld_frequency");
+        $this->frequencyComparator = self::postField("fld_frequency_comparator");
     }
 
-    private static function postString(string $key): string
+    /**
+     * Read a string field from POST and strip the `::` delimiter used by
+     * {@see self::getDbView()} to serialize criteria values. Without this, an
+     * input containing `::` would shift field indices when parsed by
+     * {@see RuleCriteriaDatabaseBuilder}.
+     */
+    private static function postField(string $key): string
     {
-        $value = Common::post($key);
-        return is_string($value) ? $value : '';
+        return str_replace("::", "", Common::postString($key));
     }
 }
