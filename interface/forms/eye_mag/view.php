@@ -3694,7 +3694,7 @@ if ($refresh !== null && $refresh !== 'fullscreen') {
                                                     $insert_code = "<code class='float-right diagnosis'>" . $v['diagnosis'] . "</code>";
                                                 }
 
-                                                $k = attr((string) $k);
+                                                $k = attr(is_int($k) || is_string($k) ? (string) $k : '');
                                                 $title = is_string($v['title'] ?? null) ? $v['title'] : '';
                                                 $insert_code = text($insert_code);
                                                 echo "<li class='ui-widget-content'> <span id='DX_POH_" . $k . "' name='DX_POH_" . $k . "'>" . $title . "</span> " . $insert_code . "</li>";
@@ -3706,7 +3706,7 @@ if ($refresh !== null && $refresh !== 'fullscreen') {
                                                     $insert_code = "<code class='float-right diagnosis'>" . $v['diagnosis'] . "</code>";
                                                 }
 
-                                                $k = attr((string) $k);
+                                                $k = attr(is_int($k) || is_string($k) ? (string) $k : '');
                                                 $title = is_string($v['title'] ?? null) ? $v['title'] : '';
                                                 $insert_code = text($insert_code);
                                                 echo "<li class='ui-widget-content'> <span id='DX_POS_" . $k . "' name='DX_POS_" . $k . "'>" . $title . "</span> " . $insert_code . "</li>";
@@ -3719,7 +3719,7 @@ if ($refresh !== null && $refresh !== 'fullscreen') {
                                                         $insert_code = "<code class='float-right diagnosis'>" . $v['diagnosis'] . "</code>";
                                                     }
 
-                                                    $k = attr((string) $k);
+                                                    $k = attr(is_int($k) || is_string($k) ? (string) $k : '');
                                                     $title = is_string($v['title'] ?? null) ? $v['title'] : '';
                                                     $insert_code = text($insert_code);
                                                     echo "<li class='ui-widget-content'> <span id='DX_PMH_" . $k . "' name='DX_PMH_" . $k . "'>" . $title . "</span> " . $insert_code . "</li>";
@@ -4089,7 +4089,8 @@ if ($refresh !== null && $refresh !== 'fullscreen') {
                                                           "AND ( authorized = 1 OR ( username = '' AND npi != '' ) ) " .
                                                           "ORDER BY lname, fname");
                                                       echo "<select name='form_PCP' id='form_PCP' title='" . xla('Primary Care Provider') . "'>";
-                                                      echo "<option value=''>" . text($empty_title ?? '') . "</option>";
+                                                      // $empty_title is not set in this context; emit an empty option label.
+                                                      echo "<option value=''></option>";
                                                       $got_selected = false;
                                                       while ($urow = sqlFetchArray($ures)) {
                                                           $uname = text($urow['lname'] . ' ' . $urow['fname']);
@@ -4119,7 +4120,8 @@ if ($refresh !== null && $refresh !== 'fullscreen') {
                                                       "AND ( authorized = 1 OR ( username = '') ) " .
                                                       "ORDER BY lname, fname");
                                                   echo "<select name='form_rDOC' id='form_rDOC' title='" . xla('Every name in the address book appears here, not only physicians.') . "'>";
-                                                  echo "<option value=''>" . text($empty_title ?? '') . "</option>";
+                                                  // $empty_title is not set in this context; emit an empty option label.
+                                                  echo "<option value=''></option>";
                                                   $got_selected = false;
                                                   while ($urow = sqlFetchArray($ures)) {
                                                       $uname = text($urow['lname'] . ' ' . $urow['fname']);

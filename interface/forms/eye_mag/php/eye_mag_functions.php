@@ -2133,7 +2133,17 @@ function display_PMSFH($rows, $view = "pending", $min_height = "min-height:344px
         $header .= '    <table class="PMSFH_header">
                 <tr>
                     <td width="90%">
-                        <span class="left" style="font-weight:800;font-size:0.9em;">' . (is_string($key) ? text(xl_list_label($key)) : '') . '</span>
+                        <span class="left" style="font-weight:800;font-size:0.9em;">' . match ($key) {
+            "Medication" => xlt("Medications"),
+            "Eye Meds"   => xlt("Eye Medications"),
+            "Problem"    => xlt("Past Medical History"),
+            "Surgery"    => xlt("Past Surgical History"),
+            "Allergy"    => xlt("Allergies"),
+            "POH"        => xlt("POH"),
+            "POS"        => xlt("POS"),
+            "PMH"        => xlt("PMH"),
+            default      => is_string($key) ? text($key) : '',
+        } . '</span>
                     </td>
                     <td>
                         <span class="right btn-sm" href="#PMH_anchor" onclick="alter_issue2(\'0\',' . attr_js($key) . ',\'0\');" style="text-align:right;font-size:8px;">' . xlt("New") . '</span>
