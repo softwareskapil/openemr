@@ -2601,7 +2601,7 @@ function show_PMSFH_panel($PMSFH, $columns = '1')
     foreach ($PMSFH[0]['ROS'] as $item) {
         if ($item['display'] ?? '') {
             echo "<span name='QP_PMH_" . attr($item['rowid'] ?? '') . "' href='#PMH_anchor' id='QP_PMH_" . attr($item['rowid'] ?? '') . "'
-            onclick=\"alter_issue2('0','ROS','');\">" . text((is_string($item['short_title'] ?? null) ? $item['short_title'] : '')) . ": " . text($item['display']) . "</span><br />";
+            onclick=\"alter_issue2('0','ROS','');\">" . (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "</span><br />";
             $mention_ROS++;
         }
     }
@@ -2911,7 +2911,7 @@ function show_PMSFH_report($PMSFH): void
     $mention_ROS = 0;
     foreach ($PMSFH[0]['ROS'] as $item) {
         if ($item['display'] ?? '') {
-            echo (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . $item['display'] . "<br />";
+            echo (is_string($item['short_title'] ?? null) ? $item['short_title'] : '') . ": " . text($item['display']) . "<br />";
             $mention_ROS++;
             $counter++;
         }
@@ -4630,8 +4630,8 @@ function start_your_engines($FIELDS)
                             //are they within 3 months of cataract surgery on this eye?  Yag?
                             //search the same side Lens field for term IOL, ? procedure this eye in last 3 months?
                             //search surgery_issue_list or even search the billng engine
-                            $query = "select begdate as surg_date from lists where pid=? and type='surgery' and title like '%IOL%' and (title like '%" . add_escape_custom($side1) . "%')";
-                            $surg = sqlQuery($query, [$pid]);
+                            $query = "select begdate as surg_date from lists where pid=? and type='surgery' and title like '%IOL%' and (title like ?)";
+                            $surg = sqlQuery($query, [$pid, "%" . $side1 . "%"]);
                             if ($surg['surg_date'] > '') {
                                 $date1 = date('Y-m-d');
                                 //$date2 = (DateTime($surg['surg_date']));
