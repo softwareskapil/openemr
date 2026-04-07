@@ -76,17 +76,11 @@ class RuleCriteriaDatabaseBuilder extends RuleCriteriaBuilder
         }
 
         if ($ruleCriteriaType->code == RuleCriteriaType::custom) {
-            // Default any missing segments to '' so a malformed/short stored
-            // value cannot blow up the typed RuleCriteriaDatabaseCustom
-            // constructor with a null TypeError.
-            return new RuleCriteriaDatabaseCustom(
-                $exploded[1] ?? '',
-                $exploded[2] ?? '',
-                $exploded[3] ?? '',
-                $exploded[4] ?? '',
-                $exploded[5] ?? '',
-                $exploded[6] ?? '',
-            );
+            // Pad to exactly 6 segments so a malformed/short stored value
+            // cannot blow up the typed RuleCriteriaDatabaseCustom constructor
+            // with a null TypeError.
+            $segments = array_pad(array_slice($exploded, 1, 6), 6, '');
+            return new RuleCriteriaDatabaseCustom(...$segments);
         }
 
         return null;
