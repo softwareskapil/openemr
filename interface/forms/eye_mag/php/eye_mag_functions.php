@@ -256,7 +256,8 @@ function display_PRIOR_section($zone, $orig_id, $id_to_show, $pid, $report = '0'
                     if ($report == '0') {
                         echo xlt('Prior Exam');
                     } else {
-                        echo text(xl_form_title($zone));
+                        // Reachable only inside the elseif ($zone == "EXT") branch above.
+                        echo xlt('EXT');
                     } ?>: </span>
                 <br />
                 <div id="PRIORS_EXT_left_1">
