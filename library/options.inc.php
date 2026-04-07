@@ -185,7 +185,11 @@ function generate_select_list(
 
     $attributes['title'] = attr($title);
 
-    $selectEmptyName = text(xl_list_label($empty_name));
+    // generate_select_list() previously translated $empty_name unconditionally
+    // via xlt(), so keep that behavior with xl() rather than xl_list_label()
+    // which is gated on the translate_lists setting.
+    // @phpstan-ignore argument.type (empty_name is a dynamic UI string)
+    $selectEmptyName = text(xl($empty_name));
     if ($empty_name) {
         preg_match_all('/select2/m', ($class ?? ''), $matches, PREG_SET_ORDER, 0);
         if (array_key_exists('placeholder', $attributes) && count($matches) > 0) {
