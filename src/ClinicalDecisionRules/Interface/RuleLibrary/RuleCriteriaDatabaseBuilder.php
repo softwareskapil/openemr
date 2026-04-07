@@ -76,19 +76,16 @@ class RuleCriteriaDatabaseBuilder extends RuleCriteriaBuilder
         }
 
         if ($ruleCriteriaType->code == RuleCriteriaType::custom) {
-            $table = $exploded[1];
-            $column = $exploded[2];
-            $valueComparator = $exploded[3];
-            $value = $exploded[4];
-            $frequencyComparator = $exploded[5];
-            $frequency = $exploded[6];
+            // Default any missing segments to '' so a malformed/short stored
+            // value cannot blow up the typed RuleCriteriaDatabaseCustom
+            // constructor with a null TypeError.
             return new RuleCriteriaDatabaseCustom(
-                $table,
-                $column,
-                $valueComparator,
-                $value,
-                $frequencyComparator,
-                $frequency
+                $exploded[1] ?? '',
+                $exploded[2] ?? '',
+                $exploded[3] ?? '',
+                $exploded[4] ?? '',
+                $exploded[5] ?? '',
+                $exploded[6] ?? '',
             );
         }
 
