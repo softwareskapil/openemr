@@ -668,7 +668,7 @@ if (!empty($_POST['form_refresh'])) {
                     }
                     if (!empty($insurance_id['provider'])) {
                         $insurance_company = (new InsuranceCompanyService())->getOneById($insurance_id['provider']) ?? '';
-                        $rowmethod = xl($insurance_company['name']);
+                        $rowmethod = is_string($insurance_company['name'] ?? null) ? $insurance_company['name'] : '';
                     } elseif (!($row['payer_type'] == '0')) {
                         $rowmethod = xl('Unnamed insurance company');
                     }
