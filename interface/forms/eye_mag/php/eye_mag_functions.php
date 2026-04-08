@@ -13,6 +13,7 @@
  */
 
 use OpenEMR\Common\Acl\AclMain;
+use OpenEMR\Common\Database\QueryUtils;
 use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Core\OEGlobalsBag;
 use OpenEMR\Services\FacilityService;
@@ -2128,10 +2129,7 @@ function display_PMSFH($rows, $view = "pending", $min_height = "min-height:344px
 
         $table = '';
         $header = '';
-        $header .= '    <table class="PMSFH_header">
-                <tr>
-                    <td width="90%">
-                        <span class="left" style="font-weight:800;font-size:0.9em;">' . match ($key) {
+        $sectionTitle = match ($key) {
             "Medication" => xlt("Medications"),
             "Eye Meds"   => xlt("Eye Medications"),
             "Surgery"    => xlt("Past Surgical History"),
@@ -2140,7 +2138,11 @@ function display_PMSFH($rows, $view = "pending", $min_height = "min-height:344px
             "POS"        => xlt("POS"),
             "PMH"        => xlt("Past Medical History"),
             default      => is_string($key) ? text($key) : '',
-        } . '</span>
+        };
+        $header .= '    <table class="PMSFH_header">
+                <tr>
+                    <td width="90%">
+                        <span class="left" style="font-weight:800;font-size:0.9em;">' . $sectionTitle . '</span>
                     </td>
                     <td>
                         <span class="right btn-sm" href="#PMH_anchor" onclick="alter_issue2(\'0\',' . attr_js($key) . ',\'0\');" style="text-align:right;font-size:8px;">' . xlt("New") . '</span>
@@ -4665,12 +4667,12 @@ function start_your_engines($FIELDS)
                             //search the same side Lens field for term IOL, ? procedure this eye in last 3 months?
                             //search surgery_issue_list or even search the billng engine
                             $query = "select begdate as surg_date from lists where pid=? and type='surgery' and title like '%IOL%' and (title like ?)";
-                            $surg = sqlQuery($query, [$pid, "%" . $side1 . "%"]);
-                            if ($surg['surg_date'] > '') {
+                            $surgDate = QueryUtils::fetchSingleValue($query, 'surg_date', [$pid, "%" . $side1 . "%"]);
+                            if ($surgDate > '') {
                                 $date1 = date('Y-m-d');
-                                //$date2 = (DateTime($surg['surg_date']));
+                                //$date2 = (DateTime($surgDate));
                                 //echo $term."\n".$date."\n";continue;
-                                $date_diff = strtotime($date1) - strtotime((string) $surg['surg_date']);
+                                $date_diff = strtotime($date1) - strtotime((string) $surgDate);
                                 $interval = $date_diff / (60 * 60 * 24);
                                 //$interval was 180, now = 90;
                                 if (($interval < '90') && ($term == "CSME")) {
