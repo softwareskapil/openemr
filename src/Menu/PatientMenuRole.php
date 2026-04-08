@@ -53,7 +53,7 @@ class PatientMenuRole extends MenuRole
         $patientMenuRole = $this->getMenuRole();
 
         // Load the selected menu
-        if (preg_match("/\.json$/", $patientMenuRole)) {
+        if (str_ends_with($patientMenuRole, '.json')) {
             // load custom menu (includes .json in id)
             $menu_parsed = json_decode(file_get_contents(OEGlobalsBag::getInstance()->get('OE_SITE_DIR') . "/documents/custom_menus/patient_menus/" . $patientMenuRole));
         } else {
@@ -97,14 +97,13 @@ class PatientMenuRole extends MenuRole
             $dHandle = opendir($customMenuDir);
             while (false !== ($menuCustom = readdir($dHandle))) {
                 // Only process files that contain *.json
-                if (preg_match("/\.json$/", $menuCustom)) {
+                if (str_ends_with($menuCustom, '.json')) {
                     $selectedTag = ($selected == $menuCustom) ? "selected" : "";
                     $output .= "<option value='" . attr($menuCustom) . "' " . $selectedTag . ">";
-                    // Drop the .json and translate the name. Use xl() rather
-                    // than xl_list_label() so custom menu filenames are
-                    // translated unconditionally, matching the pre-PR xlt().
+                    // Drop the .json suffix and translate the name. Custom
+                    // menu filenames are dynamic, hence the @phpstan-ignore.
                     // @phpstan-ignore argument.type (custom menu filenames are dynamic)
-                    $output .= text(xl(substr($menuCustom, 0, -5)));
+                    $output .= xlt(substr($menuCustom, 0, -5));
                     $output .= "</option>";
                 }
             }
