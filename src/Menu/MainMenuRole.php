@@ -135,7 +135,9 @@ class MainMenuRole extends MenuRole
         foreach ($regrows as $entry) {
             $option_id = $entry['directory'];
             $nickname = is_string($entry['nickname'] ?? null) ? trim($entry['nickname']) : '';
-            $title = $nickname !== '' ? $nickname : (is_string($entry['name'] ?? null) ? $entry['name'] : '');
+            // Preserve the old empty() semantics: '' AND '0' both fall through
+            // to the form's name. (empty('0') returns true.)
+            $title = ($nickname !== '' && $nickname !== '0') ? $nickname : (is_string($entry['name'] ?? null) ? $entry['name'] : '');
             $category = is_string($entry['category'] ?? null) ? $entry['category'] : '';
             if ($category != $reglastcat) {
                 // New category. Close out the previous one if it exists.
@@ -185,7 +187,9 @@ class MainMenuRole extends MenuRole
         foreach ($regrows as $entry) {
             $option_id = $entry['directory'];
             $nickname = is_string($entry['nickname'] ?? null) ? trim($entry['nickname']) : '';
-            $title = $nickname !== '' ? $nickname : (is_string($entry['name'] ?? null) ? $entry['name'] : '');
+            // Preserve the old empty() semantics: '' AND '0' both fall through
+            // to the form's name. (empty('0') returns true.)
+            $title = ($nickname !== '' && $nickname !== '0') ? $nickname : (is_string($entry['name'] ?? null) ? $entry['name'] : '');
             $category = is_string($entry['category'] ?? null) ? $entry['category'] : '';
             if ($category != $reglastcat) {
                 // New category. Close out the previous one if it exists.
