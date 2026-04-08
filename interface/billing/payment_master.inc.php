@@ -47,7 +47,6 @@ function generate_list_payment_category(string $tag_name, string $list_id, strin
         $s .= ">" . text(xl_list_label($title_value)) . "</option>\n";
     }
     if (!$got_selected && strlen($currvalue) > 0) {
-        $currescaped = text($currvalue);
         $s .= "<option value='" . attr($currvalue) . "' selected>* " . text($currvalue) . " *</option>";
         $s .= "</select>";
         $fontTitle = xl('Please choose a valid selection from the list.');
