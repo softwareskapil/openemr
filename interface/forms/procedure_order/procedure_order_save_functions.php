@@ -636,24 +636,29 @@ function saveProcedureAnswers($formid, $poseq, $ptid, $postData, $index): void
 
         foreach ($data as $datum) {
             QueryUtils::inTransaction(function () use ($formid, $poseq, $qcode, $datum, $pcode): void {
-                $answer_seq = sqlQuery(
-                    "SELECT IFNULL(MAX(answer_seq), 0) + 1 AS increment
-                     FROM procedure_answers
-                     WHERE procedure_order_id = ?
-                       AND procedure_order_seq = ?
-                       AND question_code = ?",
+                $answerSeq = QueryUtils::fetchSingleValue(
+                    <<<'SQL'
+                    SELECT IFNULL(MAX(answer_seq), 0) + 1 AS increment
+                    FROM procedure_answers
+                    WHERE procedure_order_id = ?
+                      AND procedure_order_seq = ?
+                      AND question_code = ?
+                    SQL,
+                    'increment',
                     [$formid, $poseq, $qcode]
                 );
 
-                sqlStatement(
-                    "INSERT INTO procedure_answers SET
-                     procedure_order_id = ?,
-                     procedure_order_seq = ?,
-                     question_code = ?,
-                     answer_seq = ?,
-                     answer = ?,
-                     procedure_code = ?",
-                    [$formid, $poseq, $qcode, $answer_seq['increment'], trim((string) $datum), $pcode]
+                QueryUtils::sqlStatementThrowException(
+                    <<<'SQL'
+                    INSERT INTO procedure_answers SET
+                        procedure_order_id = ?,
+                        procedure_order_seq = ?,
+                        question_code = ?,
+                        answer_seq = ?,
+                        answer = ?,
+                        procedure_code = ?
+                    SQL,
+                    [$formid, $poseq, $qcode, $answerSeq, trim((string) $datum), $pcode]
                 );
             });
         }

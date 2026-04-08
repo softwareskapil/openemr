@@ -133,19 +133,23 @@ class PatientTransactionService extends BaseService
 
     public function insert($pid, $data)
     {
-        return QueryUtils::inTransaction(function () use ($pid, $data) {
-            $transactionId = $this->insertTransaction($pid, $data);
-            if ($transactionId == false) {
-                throw new \RuntimeException('Failed to insert patient transaction');
-            }
+        try {
+            return QueryUtils::inTransaction(function () use ($pid, $data) {
+                $transactionId = $this->insertTransaction($pid, $data);
+                if ($transactionId == false) {
+                    throw new PatientTransactionInsertFailedException('Failed to insert patient transaction');
+                }
 
-            $lbtDataId = $this->insertTransactionForm($transactionId, $data);
-            if ($lbtDataId == false) {
-                throw new \RuntimeException('Failed to insert patient transaction form');
-            }
+                $lbtDataId = $this->insertTransactionForm($transactionId, $data);
+                if ($lbtDataId == false) {
+                    throw new PatientTransactionInsertFailedException('Failed to insert patient transaction form');
+                }
 
-            return ["id" => $transactionId, "form_id" => $lbtDataId];
-        });
+                return ["id" => $transactionId, "form_id" => $lbtDataId];
+            });
+        } catch (PatientTransactionInsertFailedException) {
+            return false;
+        }
     }
 
     public function insertTransaction($pid, $data)
